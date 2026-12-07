@@ -389,5 +389,57 @@ async function start() {
 
 start().catch(e => status(e.message));
 </script>
+  
+<div style="max-width:500px;margin:15px auto;">
+  <button id="exportAuth">Izvozi povezavo</button>
+  <button id="importAuth">Uvozi povezavo</button>
+  <textarea id="authCode"
+    placeholder="Zasebna avtorizacijska koda"
+    style="width:100%;height:90px;margin-top:10px;"
+    spellcheck="false"
+    autocomplete="off"></textarea>
+</div>
+
+<script>
+document.getElementById("exportAuth").onclick = () => {
+  const refresh = sessionStorage.getItem("refresh_token");
+
+  if (!refresh) {
+    status("Najprej se prijavi v Spotify.");
+    return;
+  }
+
+  document.getElementById("authCode").value = refresh;
+  status("Kopiraj zasebno kodo v CAST.");
+};
+
+document.getElementById("importAuth").onclick = async () => {
+  const refresh = document.getElementById("authCode").value.trim();
+
+  if (!refresh) {
+    status("Najprej prilepi avtorizacijsko kodo.");
+    return;
+  }
+
+  try {
+    await getToken({
+      client_id: CLIENT_ID,
+      grant_type: "refresh_token",
+      refresh_token: refresh
+    });
+
+    if (!sessionStorage.getItem("refresh_token")) {
+      sessionStorage.setItem("refresh_token", refresh);
+    }
+
+    document.getElementById("authCode").value = "";
+    location.reload();
+
+  } catch (error) {
+    status("Napaka pri povezovanju: " + error.message);
+  }
+};
+</script>
+
 </body>
 </html>
