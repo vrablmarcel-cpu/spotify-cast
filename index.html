@@ -6,6 +6,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spotify Home Cast</title>
 
+.track {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+#cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+}
+
+#song {
+  font-size: 24px;
+}
+
+#artist {
+  font-size: 17px;
+}
+
+#album {
+  font-size: 14px;
+}
+
+.controls {
+  justify-content: space-between;
+  gap: 4px;
+  margin: 20px 0;
+}
+
+.controls #play {
+  width: 64px;
+  height: 64px;
+  font-size: 28px;
+}
+
+.playlists {
+  grid-template-columns: 1fr;
+}
+
+.playlists button {
+  padding: 16px;
+  font-size: 17px;
+}
+
 <style>
 *{box-sizing:border-box}
 body{
