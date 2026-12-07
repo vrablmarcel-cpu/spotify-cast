@@ -157,8 +157,8 @@ async function login() {
     )
   );
 
-  sessionStorage.setItem("verifier", verifier);
-  sessionStorage.setItem("oauth_state", state);
+  localStorage.setItem("verifier", verifier);
+  localStorage.setItem("oauth_state", state);
 
   const params = new URLSearchParams({
     client_id: CLIENT_ID,
@@ -197,7 +197,7 @@ async function getToken(params) {
   token = data.access_token;
 
   if (data.refresh_token) {
-    sessionStorage.setItem(
+    localStorage.setItem(
       "refresh_token", data.refresh_token
     );
   }
@@ -219,7 +219,7 @@ async function api(path, method = "GET", body, retry = true) {
   );
 
   if (response.status === 401 && retry) {
-    const refresh = sessionStorage.getItem("refresh_token");
+    const refresh = localStorage.getItem("refresh_token");
     if (refresh) {
       await getToken({
         grant_type: "refresh_token",
@@ -347,8 +347,8 @@ async function start() {
   }
 
   if (code) {
-    const verifier = sessionStorage.getItem("verifier");
-    const state = sessionStorage.getItem("oauth_state");
+    const verifier = localStorage.getItem("verifier");
+    const state = localStorage.getItem("oauth_state");
 
     if (!verifier || !state || state !== params.get("state")) {
       throw new Error("Prijava ni veljavna. Poskusi ponovno.");
@@ -362,15 +362,15 @@ async function start() {
       code_verifier: verifier
     });
 
-    sessionStorage.removeItem("verifier");
-    sessionStorage.removeItem("oauth_state");
+    localStorage.removeItem("verifier");
+    localStorage.removeItem("oauth_state");
     history.replaceState({}, "", REDIRECT_URI);
 
-  } else if (sessionStorage.getItem("refresh_token")) {
+  } else if (localStorage.getItem("refresh_token")) {
     await getToken({
       client_id: CLIENT_ID,
       grant_type: "refresh_token",
-      refresh_token: sessionStorage.getItem("refresh_token")
+      refresh_token: localStorage.getItem("refresh_token")
     });
   }
 
@@ -402,7 +402,7 @@ start().catch(e => status(e.message));
 
 <script>
 document.getElementById("exportAuth").onclick = () => {
-  const refresh = sessionStorage.getItem("refresh_token");
+  const refresh = localStorage.getItem("refresh_token");
 
   if (!refresh) {
     status("Najprej se prijavi v Spotify.");
@@ -428,8 +428,8 @@ document.getElementById("importAuth").onclick = async () => {
       refresh_token: refresh
     });
 
-    if (!sessionStorage.getItem("refresh_token")) {
-      sessionStorage.setItem("refresh_token", refresh);
+    if (!localStorage.getItem("refresh_token")) {
+      localStorage.setItem("refresh_token", refresh);
     }
 
     document.getElementById("authCode").value = "";
