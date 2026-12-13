@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIŠA VRABL – Poraba elektrike V18</title>
+<title>HIŠA VRABL – Poraba elektrike V20</title>
 
 <style>
 *{box-sizing:border-box}
@@ -183,11 +183,15 @@ function render(d){
  year.replaceChildren();
  if(validNumber(d.year_balance)){
   const v=Number(d.year_balance), sign=v>0?"+":"";
-  const amount=document.createElement("span");
-  amount.textContent=sign+number(v*0.158,2)+" €";
-  year.style.color=v>0?"#22c55e":v<0?"#ef4444":"#fff";
-  year.append(document.createTextNode(sign+number(v,0)+" kWh "),amount);
- }else{year.textContent="—";year.style.color="#aaa";}
+  const color=v<0?"#ef4444":v>0?"#22c55e":"#ffffff";
+  year.style.setProperty("color",color,"important");
+  for(const text of [sign+number(v,0)+" kWh ",sign+number(v*0.158,2)+" €"]){
+   const span=document.createElement("span");
+   span.textContent=text;
+   span.style.setProperty("color",color,"important");
+   year.appendChild(span);
+  }
+ }else{year.textContent="—";year.style.setProperty("color","#aaa","important");}
  fitMetrics();
 
  $("blocks").replaceChildren();
